@@ -17,7 +17,7 @@ Write the first three parts before touching any code, so the result cannot bend 
 
 2. **Smallest test.** The least work that could falsify the hypothesis.
    Change one variable. Use one endpoint, one table, one service, a sample of real data, or a branch that never merges.
-   Set a time box, an hour to a day, and write it down. Reaching the box without a number is itself a result: the idea costs more than you thought.
+   Set a time box, an hour to a day, and write it down. Stop when it expires; do not extend it to get a number.
    Prefer a test that can fail in minutes over a build that can only succeed in weeks.
    Done when the test fits the box and leaves nothing behind in production.
 
@@ -30,6 +30,7 @@ Write the first three parts before touching any code, so the result cannot bend 
    Done when the lines are written and dated before testing the change.
 
 4. **Result.** Record the primary metric and guardrail beside their limits, then give the verdict: held, failed, or inconclusive.
+   If the box expires before a measurement, write “not measured” for the missing value and record where the test stopped. A timeout alone is inconclusive, not evidence for or against the change.
    Keep the raw output, the commit and the command so anyone can rerun it.
    Record what surprised you, even when the hypothesis held.
    Do not move the lines, swap the metric or extend the box after seeing the number. If the question changed, that is a new experiment.
@@ -59,9 +60,9 @@ Baseline: <value> (noise: <range>)
 Pass: <value>   Kill: <value>   Guardrail: <metric and limit>
 
 ## Result
-Primary: <value>   Guardrail: <value>
+Primary: <value or not measured>   Guardrail: <value or not measured>
 Verdict: held | failed | inconclusive
-Evidence: <commit, output file>
+Evidence: <commit and output, or last completed step on timeout>
 Surprise: <one line>
 
 ## Rule
@@ -72,7 +73,7 @@ When <situation>, do <action>, because <evidence>.
 
 - One experiment answers one question. A second question gets a second page.
 - Run cheap experiments in parallel when they do not share a variable.
-- Three inconclusive runs on the same question means the metric is wrong. Fix the metric.
+- If runs are repeatedly inconclusive, check whether noise hides the effect or the test does not fit the time box.
 - Delete the spike code when the record is written. The record is the output.
 
 ## Done
