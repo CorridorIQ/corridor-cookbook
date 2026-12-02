@@ -30,7 +30,7 @@ Write the four parts below, in order, on one page. Read the repo, the dashboards
    Done when the person who can be paged for it has read both lists.
 
 4. **Human asked.** The exact conditions that send this to a person, who that person is, and what they receive.
-   Ask when: the proof fails twice in a row, the fix sits in Ask first, the budget is spent, the guardrail moved, or two fixes in a row did not move the metric.
+   Ask when: the proof fails twice in a row, the fix sits in Ask first, the budget is spent, the guardrail breaches its limit, or two fixes in a row did not move the metric.
    Send one message: the statement, the current number beside the threshold, what was tried, the options, and the one recommended.
    Everything else is reported in the regular update, not asked.
    Done when each condition can be checked by a script or a count, not by a feeling.
@@ -59,12 +59,12 @@ Budget: <per cycle>
 - <condition> -> <who>
 
 ## Log
-<date>  <value>  <what changed>
+<date>  <primary value>  <guardrail value>  <what changed>
 ```
 
 ## Running it
 
-Each cycle the owner runs the check, appends one line to the log, and acts only if the number is off or trending off.
+Each cycle, log the primary metric and guardrail. Check every “Ask a human” condition first, even if the primary metric is healthy. If one applies, pause and ask the named person. Otherwise, if the number is off or trending off, take a permitted action within budget.
 When the cause is unknown, run `experiment` and bring the rule it earns back to this page.
 An outcome nobody has checked in two review periods is retired or handed over, in writing. A stale outcome is worse than none because people trust it.
 
