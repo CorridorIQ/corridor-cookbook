@@ -23,13 +23,13 @@ Write the first three parts before touching any code, so the result cannot bend 
 
 3. **Metric.** One number, how it is read, and the lines drawn before the run.
    - **Baseline:** measured now, with the same command the run will use. Run it three times to learn the noise.
-   - **Pass line:** the value at which you adopt the change.
+   - **Pass line:** the improvement needed to adopt the change, provided the guardrail holds.
    - **Kill line:** the value at which you drop it. Between the two is "inconclusive", and that is a legal result.
-   - **Guardrail:** one number that must not get worse, such as error rate, memory or cost.
+   - **Guardrail:** a limit on errors, memory or cost. A breach fails the test even if the primary metric passes. An unmeasured guardrail cannot support adoption.
    A difference smaller than the noise is no difference.
-   Done when the lines are written and dated before the first run.
+   Done when the lines are written and dated before testing the change.
 
-4. **Result.** The number beside the lines, and one word: held, failed, or inconclusive.
+4. **Result.** Record the primary metric and guardrail beside their limits, then give the verdict: held, failed, or inconclusive.
    Keep the raw output, the commit and the command so anyone can rerun it.
    Record what surprised you, even when the hypothesis held.
    Do not move the lines, swap the metric or extend the box after seeing the number. If the question changed, that is a new experiment.
@@ -59,7 +59,8 @@ Baseline: <value> (noise: <range>)
 Pass: <value>   Kill: <value>   Guardrail: <metric and limit>
 
 ## Result
-<value>  held | failed | inconclusive
+Primary: <value>   Guardrail: <value>
+Verdict: held | failed | inconclusive
 Evidence: <commit, output file>
 Surprise: <one line>
 
